@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<title>Joint Parental Consent Letters</title>
+<style>
+:root{--green:#123b35;--green2:#1c6557;--mint:#e9f4ef;--ink:#1c2926;--muted:#61716c;--line:#d8e3de;--gold:#d7b36a}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#edf5f1,#f8faf9 55%,#e6f0eb);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:#fff;padding:23px 16px 25px;border-bottom:4px solid var(--gold)}
+.head-inner{max-width:920px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:#dcebe5;font-weight:700}
+h1{font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.15;margin:8px 0}
+header p{margin:8px 0 0;color:#e5efeb}
+main{max-width:920px;margin:22px auto;padding:0 13px 32px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.tab{background:#fff;border:1px solid var(--line);color:var(--green);padding:12px 8px;border-radius:11px;font-weight:750;min-height:48px}
+.tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(14px,3vw,25px);box-shadow:0 10px 28px #123b350b}
+.letter{background:#fff;border:1px solid #e1e7e3;padding:clamp(18px,4vw,38px);color:#171d1b}
+.letter h2{text-align:center;font-size:1.1rem;margin:0 0 19px;letter-spacing:.025em}
+.letter p{margin:10px 0;overflow-wrap:anywhere}
+.letter .subhead{font-weight:750}
+.signatures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+.sig-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;background:#fcfefd;margin:10px 0 14px}
+.sig-card h3{font-size:.95rem;color:var(--green);margin:0 0 8px}
+canvas{width:100%;height:140px;display:block;touch-action:none;background:#fff;border:1px dashed #7d9d90;border-radius:8px}
+.sig-status{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+button{font:700 .94rem system-ui;cursor:pointer;border:0;border-radius:10px;min-height:43px;padding:10px 14px}
+.clear{background:var(--mint);color:var(--green);margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+.download{background:var(--green);color:#fff;flex:1}
+.status{min-height:1.4em;color:var(--green);font-size:.88rem;font-weight:700;margin-top:10px}
+.instructions{font-size:.85rem;color:var(--muted);margin:0 0 13px}
+footer{max-width:920px;margin:0 auto;padding:0 16px 25px;font-size:.8rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:560px){.tabs{gap:5px}.tab{font-size:.82rem;padding:10px 4px}.signatures{grid-template-columns:1fr}.actions button{width:100%}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="head-inner">
+<div class="eyebrow">Three separate letters</div>
+<h1>Joint Parental Consent Letters</h1>
+<p>Select a child's letter, collect both parents' signatures on-screen, then download that signed letter as a separate PDF.</p>
+</div></header>
+<main>
+<nav class="tabs" aria-label="Choose consent letter">
+<button class="tab" type="button" data-tab="0" aria-selected="true">Page 1 · Dominion</button>
+<button class="tab" type="button" data-tab="1" aria-selected="false">Page 2 · David</button>
+<button class="tab" type="button" data-tab="2" aria-selected="false">Page 3 · Daniel</button>
+</nav>
+<p class="instructions">Sign inside each box with your finger on a phone or tablet, or with a mouse on a computer. Use “Clear signature” to redo a signature.</p>
+
+<section class="panel letter-panel" data-page="0">
+<div class="letter" id="letter0">
+<h2>JOINT PARENTAL CONSENT LETTER</h2>
+<p>To: UK Visas and Immigration (UKVI)</p>
+<p class="subhead">PARENTAL CONSENT FOR GRADUATE ROUTE VISA APPLICATION</p>
+<p>We, the undersigned, are the parents and legal guardians of<br> Dominion Boluwatiwi Odigie<br> whose passport number is B01175401</p>
+<p>We hereby give our full consent and permission for our child to apply for permission to remain in the United Kingdom under the Graduate Route visa.</p>
+<p>We confirm that we are both aware of and fully support this application. We also confirm that we live together with our child at the same residential address stated below:<br>Joint Residential Address: 68 Halsbury Road, Liverpool<br>Postcode: L6 6DQ</p>
+<p>We confirm that we both have parental responsibility for our child and consent to their Graduate Route visa application. We also confirm that the information provided in this letter is true and accurate.</p>
+<p><strong>PARENT 1 DETAILS</strong><br>Full Name: Temitope Odigie<br>Telephone Number: 07867029782<br>Email Address: odigietemitopejohnson@gmail.com</p>
+<p><strong>Signature:</strong></p>
+<div class="sig-card"><h3>Parent 1 signature</h3><canvas id="sig0a" aria-label="Parent 1 signature for Dominion"></canvas><div class="sig-status" id="status0a">Not signed yet</div><button class="clear" type="button" data-clear="sig0a">Clear signature</button></div>
+<p><strong>PARENT 2 DETAILS</strong><br>Full Name: Imoleayo Oluwatosin Odigie<br>Telephone Number: 07833883741<br>Email Address:- odigieimoleayotosin@gmail.com</p>
+<p><strong>Signature:-</strong></p>
+<div class="sig-card"><h3>Parent 2 signature</h3><canvas id="sig0b" aria-label="Parent 2 signature for Dominion"></canvas><div class="sig-status" id="status0b">Not signed yet</div><button class="clear" type="button" data-clear="sig0b">Clear signature</button></div>
+<p><strong>CHILD'S DETAILS</strong><br>Full Name: Dominion Boluwatiwi Odigie<br>Date of Birth: 14 Dec 2019<br>Passport Number: B01175401<br>Date of Consent: 21/12/2026</p>
+<p>Yours faithfully,<br>Temitope Johnson Odigie and Imoleayo Oluwatosin Odigie<br>Both Parents</p>
+</div>
+<div class="actions"><button class="download" type="button" data-download="0">Download Page 1 as PDF</button></div><div class="status" id="msg0" role="status" aria-live="polite"></div>
+</section>
+
+<section class="panel letter-panel" data-page="1" hidden>
+<div class="letter" id="letter1">
+<h2>JOINT PARENTAL CONSENT LETTER</h2>
+<p>To: UK Visas and Immigration (UKVI)</p>
+<p class="subhead">PARENTAL CONSENT FOR GRADUATE ROUTE VISA APPLICATION</p>
+<p>We, the undersigned, are the parents and legal guardians of<br> David Odunayo Odigie<br> whose passport number is B01124141</p>
+<p>We hereby give our full consent and permission for our child to apply for permission to remain in the United Kingdom under the Graduate Route visa.</p>
+<p>We confirm that we are both aware of and fully support this application. We also confirm that we live together with our child at the same residential address stated below:<br>Joint Residential Address: 68 Halsbury Road, Liverpool<br>Postcode: L6 6DQ</p>
+<p>We confirm that we both have parental responsibility for our child and consent to their Graduate Route visa application. We also confirm that the information provided in this letter is true and accurate.</p>
+<p><strong>PARENT 1 DETAILS</strong><br>Full Name: Temitope Odigie<br>Telephone Number: 07867029782<br>Email Address: odigietemitopejohnson@gmail.com</p>
+<p><strong>Signature:</strong></p>
+<div class="sig-card"><h3>Parent 1 signature</h3><canvas id="sig1a" aria-label="Parent 1 signature for David"></canvas><div class="sig-status" id="status1a">Not signed yet</div><button class="clear" type="button" data-clear="sig1a">Clear signature</button></div>
+<p><strong>PARENT 2 DETAILS</strong><br>Full Name: Imoleayo Oluwatosin Odigie<br>Telephone Number: 07833883741<br>Email Address:- odigieimoleayotosin@gmail.com</p>
+<p><strong>Signature:-</strong></p>
+<div class="sig-card"><h3>Parent 2 signature</h3><canvas id="sig1b" aria-label="Parent 2 signature for David"></canvas><div class="sig-status" id="status1b">Not signed yet</div><button class="clear" type="button" data-clear="sig1b">Clear signature</button></div>
+<p><strong>CHILD'S DETAILS</strong><br>Full Name: David Odunayo Odigie<br>Date of Birth: 3 Jan 2016<br>Passport Number: B01124141<br>Date of Consent: 21/12/2026</p>
+<p>Yours faithfully,<br>Temitope Johnson Odigie and Imoleayo Oluwatosin Odigie<br>Both Parents</p>
+</div>
+<div class="actions"><button class="download" type="button" data-download="1">Download Page 2 as PDF</button></div><div class="status" id="msg1" role="status" aria-live="polite"></div>
+</section>
+
+<section class="panel letter-panel" data-page="2" hidden>
+<div class="letter" id="letter2">
+<h2>JOINT PARENTAL CONSENT LETTER</h2>
+<p>To: UK Visas and Immigration (UKVI)</p>
+<p class="subhead">PARENTAL CONSENT FOR GRADUATE ROUTE VISA APPLICATION</p>
+<p>We, the undersigned, are the parents and legal guardians of<br> Daniel Ayomide ODIGIE<br> whose passport number is B01175400</p>
+<p>We hereby give our full consent and permission for our child to apply for permission to remain in the United Kingdom under the Graduate Route visa.</p>
+<p>We confirm that we are both aware of and fully support this application. We also confirm that we live together with our child at the same residential address stated below:<br>Joint Residential Address: 68 Halsbury Road, Liverpool<br>Postcode: L6 6DQ</p>
+<p>We confirm that we both have parental responsibility for our child and consent to their Graduate Route visa application. We also confirm that the information provided in this letter is true and accurate.</p>
+<p><strong>PARENT 1 DETAILS</strong><br>Full Name: Temitope Odigie<br>Telephone Number: 07867029782<br>Email Address: odigietemitopejohnson@gmail.com</p>
+<p><strong>Signature:</strong></p>
+<div class="sig-card"><h3>Parent 1 signature</h3><canvas id="sig2a" aria-label="Parent 1 signature for Daniel"></canvas><div class="sig-status" id="status2a">Not signed yet</div><button class="clear" type="button" data-clear="sig2a">Clear signature</button></div>
+<p><strong>PARENT 2 DETAILS</strong><br>Full Name: Imoleayo Oluwatosin Odigie<br>Telephone Number: 07833883741<br>Email Address:- odigieimoleayotosin@gmail.com</p>
+<p><strong>Signature:-</strong></p>
+<div class="sig-card"><h3>Parent 2 signature</h3><canvas id="sig2b" aria-label="Parent 2 signature for Daniel"></canvas><div class="sig-status" id="status2b">Not signed yet</div><button class="clear" type="button" data-clear="sig2b">Clear signature</button></div>
+<p><strong>CHILD'S DETAILS</strong><br>Full Name: Daniel Ayomide Odigie<br>Date of Birth: 1st May 2014<br>Passport Number: B01175400<br>Date of Consent: 21/12/2026</p>
+<p>Yours faithfully,<br>Temitope Johnson Odigie and Imoleayo Oluwatosin Odigie<br>Both Parents</p>
+</div>
+<div class="actions"><button class="download" type="button" data-download="2">Download Page 3 as PDF</button></div><div class="status" id="msg2" role="status" aria-live="polite"></div>
+</section>
+</main>
+<footer>The three letters are kept separate. Signatures are captured in this browser session and are not uploaded by this page. Review each letter before downloading.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+const panels=[...document.querySelectorAll('[data-page]')];
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
+  panels.forEach(p=>p.hidden=p.dataset.page!==tab.dataset.tab);
+}));
+const pads={};
+function initPad(id,statusId){
+ const canvas=document.getElementById(id),ctx=canvas.getContext('2d');let drawing=false,ink=false,last=null;
+ function resize(){
+   const rect=canvas.getBoundingClientRect(),ratio=Math.max(window.devicePixelRatio||1,1);
+   const backup=ink?canvas.toDataURL('image/png'):null;
+   canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
+   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#123b35';
+   if(backup){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,rect.height);img.src=backup;}
+ }
+ function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;last=point(e);ink=true;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(last.x+.1,last.y+.1);ctx.stroke();document.getElementById(statusId).textContent='Signature captured';});
+ canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+ const stop=()=>{drawing=false;last=null;};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+ resize();window.addEventListener('resize',()=>{if(!ink)resize();});
+ pads[id]={canvas,hasInk:()=>ink,clear:()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ink=false;document.getElementById(statusId).textContent='Not signed yet';},data:()=>canvas.toDataURL('image/png')};
+}
+[['sig0a','status0a'],['sig0b','status0b'],['sig1a','status1a'],['sig1b','status1b'],['sig2a','status2a'],['sig2b','status2b']].forEach(x=>initPad(...x));
+document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>pads[b.dataset.clear].clear()));
+document.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>{
+ const n=button.dataset.download,msg=document.getElementById('msg'+n),a=pads['sig'+n+'a'],b=pads['sig'+n+'b'];
+ if(!a.hasInk()||!b.hasInk()){msg.textContent='Please add both parents’ signatures before downloading this letter.';return;}
+ if(!window.jspdf||!window.jspdf.jsPDF){msg.textContent='The PDF library did not load. Check your internet connection and refresh the page.';return;}
+ try{
+   const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});const left=20,right=190;let y=20;
+   const el=document.getElementById('letter'+n);
+   pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text('JOINT PARENTAL CONSENT LETTER',105,y,{align:'center'});y+=10;
+   pdf.setFont('helvetica','normal');pdf.setFontSize(10);
+   for(const node of [...el.children]){
+     if(node.tagName==='H2')continue;
+     if(node.classList && node.classList.contains('sig-card')){
+       const isParent1=node.querySelector('canvas').id.endsWith('a');
+       const pad=isParent1?a:b;
+       const label=isParent1?'Parent 1 signature':'Parent 2 signature';
+       if(y+27>278){pdf.addPage();y=18;}
+       pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.text(label+':',20,y);
+       pdf.addImage(pad.data(),'PNG',20,y+2,75,20);
+       pdf.setDrawColor(140);pdf.line(20,y+23,95,y+23);
+       y+=29;pdf.setFont('helvetica','normal');pdf.setFontSize(10);
+       continue;
+     }
+     if(node.tagName!=='P')continue;
+     const text=node.innerText.replace(/\s+/g,' ').trim();
+     if(!text)continue;
+     const strong=node.querySelector('strong');
+     if(strong&&(/^PARENT [12] DETAILS$/.test(strong.textContent.trim())||strong.textContent.trim()==="CHILD'S DETAILS"||strong.textContent.trim()==='Signature:'||strong.textContent.trim()==='Signature:-'))pdf.setFont('helvetica','bold');else pdf.setFont('helvetica','normal');
+     const lines=pdf.splitTextToSize(text,170);
+     const needed=lines.length*5+2;
+     if(y+needed>278){pdf.addPage();y=18;}
+     pdf.text(lines,20,y);y+=needed;
+     pdf.setFont('helvetica','normal');
+   }
+   const child=['Dominion Boluwatiwi Odigie','David Odunayo Odigie','Daniel Ayomide ODIGIE'][Number(n)];
+   pdf.save('Joint-Parental-Consent-'+child.replace(/[^a-z0-9]+/gi,'-')+'.pdf');
+   msg.textContent='Your signed PDF download has been started.';
+ }catch(err){msg.textContent='Could not generate the PDF in this browser. Please refresh and try again.';}
+}));
+</script>
+</body>
+</html>
