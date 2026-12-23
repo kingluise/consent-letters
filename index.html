@@ -34,6 +34,7 @@ button{font:700 .94rem system-ui;cursor:pointer;border:0;border-radius:10px;min-
 .download{background:var(--green);color:#fff;flex:1}
 .status{min-height:1.4em;color:var(--green);font-size:.88rem;font-weight:700;margin-top:10px}
 .instructions{font-size:.85rem;color:var(--muted);margin:0 0 13px}
+.date-field input[type="date"]{font:inherit;border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:#fff;color:var(--ink);max-width:100%}
 footer{max-width:920px;margin:0 auto;padding:0 16px 25px;font-size:.8rem;color:var(--muted)}
 [hidden]{display:none!important}
 @media(max-width:560px){.tabs{gap:5px}.tab{font-size:.82rem;padding:10px 4px}.signatures{grid-template-columns:1fr}.actions button{width:100%}.panel{padding:12px}}
@@ -139,12 +140,12 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 25px;font-size:.8rem;color:v
 <p><strong>Signature:</strong></p>
 <div class="sig-card"><h3>Parent 1 signature</h3><canvas id="sig3a" aria-label="Parent 1 signature for passport correction letter"></canvas><div class="sig-status" id="status3a">Not signed yet</div><button class="clear" type="button" data-clear="sig3a">Clear signature</button></div>
 <p><strong>Name:</strong> Temitope Johnson Odigie</p>
-<p><strong>Date:</strong> ______________________________</p>
+<p class="date-field"><strong>Date:</strong> <input type="date" id="date3a" aria-label="Parent 1 date"></p>
 <p><strong>Parent 2:</strong></p>
 <p><strong>Signature:</strong></p>
 <div class="sig-card"><h3>Parent 2 signature</h3><canvas id="sig3b" aria-label="Parent 2 signature for passport correction letter"></canvas><div class="sig-status" id="status3b">Not signed yet</div><button class="clear" type="button" data-clear="sig3b">Clear signature</button></div>
 <p><strong>Name:</strong> Imoleayo Oluwatosin Odigie</p>
-<p><strong>Date:</strong> ______________________________</p>
+<p class="date-field"><strong>Date:</strong> <input type="date" id="date3b" aria-label="Parent 2 date"></p>
 </div>
 <div class="actions"><button class="download" type="button" data-download="3">Download Page 4 as PDF</button></div><div class="status" id="msg3" role="status" aria-live="polite"></div>
 </section>
@@ -181,6 +182,7 @@ document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>{
  const n=button.dataset.download,msg=document.getElementById('msg'+n),a=pads['sig'+n+'a'],b=pads['sig'+n+'b'];
  if(!a.hasInk()||!b.hasInk()){msg.textContent='Please add both parents’ signatures before downloading this letter.';return;}
+ if(n==='3'&&(!document.getElementById('date3a').value||!document.getElementById('date3b').value)){msg.textContent='Please select a date for both parents before downloading this letter.';return;}
  if(!window.jspdf||!window.jspdf.jsPDF){msg.textContent='The PDF library did not load. Check your internet connection and refresh the page.';return;}
  try{
    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});const left=20,right=190;let y=20;
@@ -201,7 +203,9 @@ document.querySelectorAll('[data-download]').forEach(button=>button.addEventList
        continue;
      }
      if(node.tagName!=='P')continue;
-     const text=node.innerText.replace(/\s+/g,' ').trim();
+     let text=node.innerText.replace(/\s+/g,' ').trim();
+     const dateInput=node.querySelector('input[type="date"]');
+     if(dateInput){const parts=dateInput.value.split('-');text='Date: '+parts[2]+'/'+parts[1]+'/'+parts[0];}
      if(!text)continue;
      const strong=node.querySelector('strong');
      if(strong&&(/^PARENT [12] DETAILS$/.test(strong.textContent.trim())||strong.textContent.trim()==="CHILD'S DETAILS"||strong.textContent.trim()==='Signature:'||strong.textContent.trim()==='Signature:-'))pdf.setFont('helvetica','bold');else pdf.setFont('helvetica','normal');
@@ -211,8 +215,8 @@ document.querySelectorAll('[data-download]').forEach(button=>button.addEventList
      pdf.text(lines,20,y);y+=needed;
      pdf.setFont('helvetica','normal');
    }
-   const child=['Dominion Boluwatiwi Odigie','David Odunayo Odigie','Daniel Ayomide ODIGIE'][Number(n)];
-   pdf.save('Joint-Parental-Consent-'+child.replace(/[^a-z0-9]+/gi,'-')+'.pdf');
+   const filenames=['Joint-Parental-Consent-Dominion-Boluwatiwi-Odigie.pdf','Joint-Parental-Consent-David-Odunayo-Odigie.pdf','Joint-Parental-Consent-Daniel-Ayomide-ODIGIE.pdf','Urgent-Passport-Number-Correction-David-Odunayo-Odigie.pdf'];
+   pdf.save(filenames[Number(n)]);
    msg.textContent='Your signed PDF download has been started.';
  }catch(err){msg.textContent='Could not generate the PDF in this browser. Please refresh and try again.';}
 }));
