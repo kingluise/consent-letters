@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b35">
-<title>Joint Parental Consent Letters</title>
+<title>Parental Documents and Passport Correction Letter</title>
 <style>
 :root{--green:#123b35;--green2:#1c6557;--mint:#e9f4ef;--ink:#1c2926;--muted:#61716c;--line:#d8e3de;--gold:#d7b36a}
 *{box-sizing:border-box}
@@ -15,7 +15,7 @@ header{background:var(--green);color:#fff;padding:23px 16px 25px;border-bottom:4
 h1{font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.15;margin:8px 0}
 header p{margin:8px 0 0;color:#e5efeb}
 main{max-width:920px;margin:22px auto;padding:0 13px 32px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .tab{background:#fff;border:1px solid var(--line);color:var(--green);padding:12px 8px;border-radius:11px;font-weight:750;min-height:48px}
 .tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(14px,3vw,25px);box-shadow:0 10px 28px #123b350b}
@@ -41,15 +41,16 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 25px;font-size:.8rem;color:v
 </head>
 <body>
 <header><div class="head-inner">
-<div class="eyebrow">Three separate letters</div>
+<div class="eyebrow">Four separate documents</div>
 <h1>Joint Parental Consent Letters</h1>
-<p>Select a child's letter, collect both parents' signatures on-screen, then download that signed letter as a separate PDF.</p>
+<p>Select a document, collect both parents' signatures on-screen, then download that signed document as a separate PDF.</p>
 </div></header>
 <main>
 <nav class="tabs" aria-label="Choose consent letter">
 <button class="tab" type="button" data-tab="0" aria-selected="true">Page 1 · Dominion</button>
 <button class="tab" type="button" data-tab="1" aria-selected="false">Page 2 · David</button>
 <button class="tab" type="button" data-tab="2" aria-selected="false">Page 3 · Daniel</button>
+<button class="tab" type="button" data-tab="3" aria-selected="false">Page 4 · Correction</button>
 </nav>
 <p class="instructions">Sign inside each box with your finger on a phone or tablet, or with a mouse on a computer. Use “Clear signature” to redo a signature.</p>
 
@@ -115,8 +116,41 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 25px;font-size:.8rem;color:v
 </div>
 <div class="actions"><button class="download" type="button" data-download="2">Download Page 3 as PDF</button></div><div class="status" id="msg2" role="status" aria-live="polite"></div>
 </section>
+
+<section class="panel letter-panel" data-page="3" hidden>
+<div class="letter" id="letter3">
+<h2>URGENT: Correction of Passport Number – Graduate Dependant Visa Application</h2>
+<p><strong>To:</strong> UK Visas and Immigration</p>
+<p>Dear UK Visas and Immigration Team,</p>
+<p>We recently submitted a Graduate Dependant visa application for our child and completed the application payment.</p>
+<p>Unfortunately, immediately after submission, we noticed a typographical error in the passport number entered on the application form. One digit (1) was inadvertently omitted.</p>
+<p>The details are as follows:</p>
+<p><strong>Incorrect passport number:</strong> B0124141<br><strong>Correct passport number:</strong> B01124141</p>
+<p>We sincerely apologise for this oversight and kindly request that the passport number be corrected on our child's application record before a decision is made.</p>
+<p>Our child's biometric appointment is scheduled for <strong>Wednesday, 23 December 2026</strong>.</p>
+<p>We would greatly appreciate your urgent assistance in updating the information and ensuring that the application is processed using the correct passport details.</p>
+<p>Thank you for your understanding and assistance. We look forward to your prompt response.</p>
+<p>Kind regards,</p>
+<p><strong>Parents' Names:</strong><br>Temitope Johnson Odigie<br>Imoleayo Oluwatosin Odigie</p>
+<p><strong>Child's Name:</strong><br>David Odunayo Odigie</p>
+<p><strong>Application Reference Number (UAN):</strong><br>1212-0001-6776-8083</p>
+<p><strong>PARENT/GUARDIAN SIGNATURES</strong></p>
+<p><strong>Parent 1:</strong></p>
+<p><strong>Signature:</strong></p>
+<div class="sig-card"><h3>Parent 1 signature</h3><canvas id="sig3a" aria-label="Parent 1 signature for passport correction letter"></canvas><div class="sig-status" id="status3a">Not signed yet</div><button class="clear" type="button" data-clear="sig3a">Clear signature</button></div>
+<p><strong>Name:</strong> Temitope Johnson Odigie</p>
+<p><strong>Date:</strong> ______________________________</p>
+<p><strong>Parent 2:</strong></p>
+<p><strong>Signature:</strong></p>
+<div class="sig-card"><h3>Parent 2 signature</h3><canvas id="sig3b" aria-label="Parent 2 signature for passport correction letter"></canvas><div class="sig-status" id="status3b">Not signed yet</div><button class="clear" type="button" data-clear="sig3b">Clear signature</button></div>
+<p><strong>Name:</strong> Imoleayo Oluwatosin Odigie</p>
+<p><strong>Date:</strong> ______________________________</p>
+</div>
+<div class="actions"><button class="download" type="button" data-download="3">Download Page 4 as PDF</button></div><div class="status" id="msg3" role="status" aria-live="polite"></div>
+</section>
+
 </main>
-<footer>The three letters are kept separate. Signatures are captured in this browser session and are not uploaded by this page. Review each letter before downloading.</footer>
+<footer>The four documents are kept separate. Signatures are captured in this browser session and are not uploaded by this page. Review each document before downloading.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const tabs=[...document.querySelectorAll('[data-tab]')];
@@ -142,7 +176,7 @@ function initPad(id,statusId){
  resize();window.addEventListener('resize',()=>{if(!ink)resize();});
  pads[id]={canvas,hasInk:()=>ink,clear:()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ink=false;document.getElementById(statusId).textContent='Not signed yet';},data:()=>canvas.toDataURL('image/png')};
 }
-[['sig0a','status0a'],['sig0b','status0b'],['sig1a','status1a'],['sig1b','status1b'],['sig2a','status2a'],['sig2b','status2b']].forEach(x=>initPad(...x));
+[['sig0a','status0a'],['sig0b','status0b'],['sig1a','status1a'],['sig1b','status1b'],['sig2a','status2a'],['sig2b','status2b'],['sig3a','status3a'],['sig3b','status3b']].forEach(x=>initPad(...x));
 document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>pads[b.dataset.clear].clear()));
 document.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>{
  const n=button.dataset.download,msg=document.getElementById('msg'+n),a=pads['sig'+n+'a'],b=pads['sig'+n+'b'];
@@ -151,7 +185,7 @@ document.querySelectorAll('[data-download]').forEach(button=>button.addEventList
  try{
    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});const left=20,right=190;let y=20;
    const el=document.getElementById('letter'+n);
-   pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text('JOINT PARENTAL CONSENT LETTER',105,y,{align:'center'});y+=10;
+   pdf.setFont('helvetica','bold');pdf.setFontSize(n==='3'?11:14);pdf.text(document.getElementById('letter'+n).querySelector('h2').innerText,105,y,{align:'center',maxWidth:170});y+=10;
    pdf.setFont('helvetica','normal');pdf.setFontSize(10);
    for(const node of [...el.children]){
      if(node.tagName==='H2')continue;
